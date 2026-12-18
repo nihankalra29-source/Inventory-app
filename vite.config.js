@@ -7,6 +7,10 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
+      workbox: {
+        // Keep the static legal pages out of the SPA fallback so they always load as plain HTML
+        navigateFallbackDenylist: [/^\/privacy\.html$/, /^\/terms\.html$/],
+      },
       manifest: {
         name: 'Inventory Management',
         short_name: 'Inventory',
